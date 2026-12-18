@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+    background-image: radial-gradient(1100px 420px at 50% -12%, rgba(79, 70, 229, 0.14), transparent);
+  }
+  html.dark body {
+    background-image: radial-gradient(1100px 420px at 50% -12%, rgba(99, 102, 241, 0.22), transparent);
+  }
+  ::selection { background: #c7d2fe; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-200/70 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none; }
+  .btn { @apply rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:hover:bg-slate-800 dark:focus-visible:ring-offset-slate-950; }
+  .btn-primary { @apply rounded-xl bg-indigo-600 px-3 py-2 text-sm font-medium text-white transition hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:focus-visible:ring-offset-slate-950; }
+}
+
+.capture-input {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0.01;
+  font-size: 16px;
+  color: transparent;
+  caret-color: transparent;
+  background: transparent;
+  cursor: text;
+}
+.capture-input:focus { outline: none; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-5px); }
+  36% { transform: translateX(5px); }
+  54% { transform: translateX(-3px); }
+  72% { transform: translateX(2px); }
+}
+.shake { animation: shake 220ms cubic-bezier(.2, .8, .2, 1); }
+
+@keyframes pop {
+  0% { transform: scale(0.86); }
+  55% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.pop { animation: pop 220ms cubic-bezier(.2, .85, .2, 1); }
+
+@keyframes glyph {
+  0% { transform: translateY(8px) scale(0.9); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+.glyph { animation: glyph 180ms cubic-bezier(.2, .85, .2, 1); }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 180ms ease-out; }
+
+.finger-col {
+  transform: translateY(0);
+  transition: transform 220ms cubic-bezier(.2, .85, .2, 1), filter 180ms ease;
+}
+.finger-col.up {
+  transform: translateY(-12px);
+  animation: finger-pop 280ms cubic-bezier(.2, .85, .2, 1);
+}
+.finger-col.thumb.up {
+  transform: translateY(-4px);
+  animation: thumb-pop 280ms cubic-bezier(.2, .85, .2, 1);
+}
+@keyframes finger-pop {
+  0% { transform: translateY(2px) scale(0.96); }
+  50% { transform: translateY(-16px) scale(1.08); }
+  100% { transform: translateY(-12px) scale(1); }
+}
+@keyframes thumb-pop {
+  0% { transform: translateY(0) scale(0.96); }
+  50% { transform: translateY(-7px) scale(1.06); }
+  100% { transform: translateY(-4px) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shake, .rise, .pop, .glyph, .finger-col, .finger-col.up { animation: none; transition: none; }
+  .finger-col.up { transform: translateY(-8px); }
+  .finger-col.thumb.up { animation: none; transform: translateY(-2px); }
+}
